@@ -24,3 +24,12 @@ This baseline is for development and verification. See the deployment acceptance
 - [Requirements register](docs/requirements.md)
 - [Development roadmap](docs/roadmap.md)
 - [Progress and resumption log](docs/progress.md)
+
+## GitHub monitoring
+
+The portfolio links to recent workflow runs and open pull requests for MNK PMS.
+An operator can map approved public repositories to project slugs via
+`PMS_GITHUB_REPOSITORIES`, a JSON object such as `{"posp":"owner/repository"}`.
+Project activity requires project membership or superuser access. Results are
+limited to ten per section. Requests use GitHub's unauthenticated public API
+and share a short per-process cache.

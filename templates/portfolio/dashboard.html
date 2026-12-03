@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Project portfolio</h1>
+<p><a href="{% url 'github' %}">MNK PMS GitHub activity</a></p>
 <div class="cards">
 {% for project in projects %}
 <a class="panel card" href="{% url 'project' project.slug %}">

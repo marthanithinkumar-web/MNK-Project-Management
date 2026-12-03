@@ -6,4 +6,5 @@
 - Added the Django portfolio baseline, project access grants, work item forms, text search, checkpoints and change history. Database migrations seed the six initial projects.
 - Added verification for authentication boundaries, access grants, project isolation, CSRF, audit and rollback, search and dashboard counts.
 - CI is configured for SQLite and PostgreSQL. Use the GitHub Actions results on the exact commit as CI evidence.
-- Resume with GitHub App integration and staging verification. Provider connections, AI, automated reporting and production deployment are tracked in the requirements register.
+- Resume with private GitHub App integration and staging verification. Provider connections, AI, automated reporting and production deployment are tracked in the requirements register.
+- Added read-only GitHub activity for MNK PMS and optional authorized public project mappings. Added a due-date ordered milestone view and regression tests for connector output, caching, provider failure and access boundaries.

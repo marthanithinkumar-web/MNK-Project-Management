@@ -38,3 +38,4 @@ button.quiet { background: transparent; border-color: #93b1c2; }
 .login { max-width: 28rem; margin-inline: auto; }
 .errorlist { color: #9e2424; }
 @media (max-width: 680px) { .columns { grid-template-columns: 1fr; } main { padding-block: 1.5rem; } }
+.activity { margin-top: 1rem; }
