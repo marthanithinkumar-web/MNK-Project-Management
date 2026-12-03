@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}GitHub activity{% endblock %}
+{% block content %}
+{% if project %}<a href="{% url 'project' project.slug %}">{{ project.name }}</a>
+{% else %}<a href="{% url 'dashboard' %}">Project portfolio</a>{% endif %}
+<h1>GitHub activity</h1>
+<a href="https://github.com/{{ repository }}">{{ repository }}</a>
+<div class="columns activity">
+{% for section in sections %}
+<section class="panel">
+<h2>{{ section.name }}</h2>
+{% if section.unavailable %}
+<p>GitHub did not return this data. Try again shortly.</p>
+{% else %}
+<p class="meta">Checked {{ section.checked_at|date:"j M Y H:i:s T" }} · Up to 10 results</p>
+<ul class="records">{% for row in section.rows %}
+<li><a href="{{ row.url }}">{{ row.title }}</a><span class="meta">{{ row.detail }}</span></li>
+{% empty %}<li>No results returned.</li>{% endfor %}</ul>
+{% endif %}
+</section>
+{% endfor %}
+</div>
+{% endblock %}

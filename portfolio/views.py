@@ -1,12 +1,15 @@
 from django import forms
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count, F, Q
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_safe, require_http_methods
 
+from .github import PMS_REPOSITORY, repository_activity, valid_repository
 from .models import AuditEvent, Membership, Project, WorkItem
 
 
@@ -84,6 +87,8 @@ def project_detail(request, slug):
     items = project.work_items.all()
     if kind in WorkItem.Kind.values:
         items = items.filter(kind=kind)
+    if kind == WorkItem.Kind.MILESTONE:
+        items = items.order_by(F('due_on').asc(nulls_last=True), 'pk')
     if query:
         items = items.filter(Q(title__icontains=query) | Q(description__icontains=query)
                              | Q(checkpoint__icontains=query))
@@ -91,6 +96,7 @@ def project_detail(request, slug):
     return render(request, "portfolio/project.html", {
         "project": project, "page": page, "form": form, "editable": editable,
         "query": query, "kind": kind, "kinds": WorkItem.Kind.choices,
+        "github_repository": settings.PMS_GITHUB_REPOSITORIES.get(project.slug),
         "events": project.events.select_related("item")[:12],
     })
 
@@ -119,4 +125,21 @@ def edit_item(request, slug, pk):
     return render(request, "portfolio/item.html", {
         "project": project, "item": item, "form": form, "editable": editable,
         "history": history,
+    })
+
+
+@require_safe
+@login_required
+def github_activity(request, slug=None):
+    project = None
+    repository = PMS_REPOSITORY
+    if slug is not None:
+        project = get_object_or_404(visible_projects(request.user), slug=slug)
+        repository = settings.PMS_GITHUB_REPOSITORIES.get(slug)
+        if not valid_repository(repository):
+            raise Http404
+    return render(request, "portfolio/github.html", {
+        "project": project,
+        "repository": repository,
+        "sections": repository_activity(repository),
     })

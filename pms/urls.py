@@ -6,6 +6,8 @@ from portfolio import views
 
 urlpatterns = [
     path("", views.dashboard, name="dashboard"),
+    path("github/", views.github_activity, name="github"),
+    path("projects/<slug:slug>/github/", views.github_activity, name="project_github"),
     path("projects/<slug:slug>/", views.project_detail, name="project"),
     path("projects/<slug:slug>/work/<int:pk>/", views.edit_item, name="edit_item"),
     path("accounts/login/", auth_views.LoginView.as_view(), name="login"),

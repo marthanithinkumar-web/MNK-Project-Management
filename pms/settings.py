@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -76,3 +77,7 @@ CSRF_COOKIE_SECURE = not DEBUG
 SECURE_HSTS_SECONDS = 31536000 if not DEBUG else 0
 if os.getenv("PMS_TRUST_TLS_PROXY") == "1":
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+PMS_GITHUB_REPOSITORIES = json.loads(os.getenv("PMS_GITHUB_REPOSITORIES", "{}"))
+if not isinstance(PMS_GITHUB_REPOSITORIES, dict):
+    raise ImproperlyConfigured("PMS_GITHUB_REPOSITORIES must be a JSON object.")
