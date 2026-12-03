@@ -6,7 +6,7 @@ Keep IDs stable. Update evidence and status in the PR that changes a requirement
 | --- | --- | --- |
 | PMS-01 | Centralized multi-project dashboard | Initial portfolio and work counts. Seed POSP, FileWeave, Max, MNK Cloud, MNK OS and RailConnect. |
 | PMS-02 | GitHub repositories and CI/CD | Public workflow runs and open pull requests for PMS and explicitly configured projects. Private access, pagination and installation-scoped GitHub App authentication pending. |
-| PMS-03 | Codex-assisted development | Pending. Link authorized Codex sessions to work items, persist context and checkpoints, and record approvals. |
+| PMS-03 | Codex-assisted development | Access-controlled work item handoff export for use in Codex. Session linking, automated resumption and approval records pending. |
 | PMS-04 | Requirements, tasks, roadmaps and milestones | Typed records, status, due dates and filters in baseline. Milestone roadmap orders by due date. Dependencies pending. |
 | PMS-05 | Persistent searchable memory | Project-scoped memory records with text search in baseline. Search performance and retention policy pending. |
 | PMS-06 | Development history and resumable tasks | Checkpoints and work item change history in baseline. Integration timeline and execution resumption pending. |

@@ -33,3 +33,10 @@ An operator can map approved public repositories to project slugs via
 Project activity requires project membership or superuser access. Results are
 limited to ten per section. Requests use GitHub's unauthenticated public API
 and share a short per-process cache.
+
+## Resume a work item in Codex
+
+Save the current checkpoint and download the handoff from the work item.
+Use the file as project context in an authorized Codex session. The export
+contains the saved description and checkpoint, so share it within the same
+access scope as the work item.
