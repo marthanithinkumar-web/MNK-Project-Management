@@ -10,6 +10,8 @@ urlpatterns = [
     path("projects/<slug:slug>/github/", views.github_activity, name="project_github"),
     path("projects/<slug:slug>/", views.project_detail, name="project"),
     path("projects/<slug:slug>/work/<int:pk>/", views.edit_item, name="edit_item"),
+    path("projects/<slug:slug>/work/<int:pk>/handoff/", views.download_handoff,
+         name="download_handoff"),
     path("accounts/login/", auth_views.LoginView.as_view(), name="login"),
     path("accounts/logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("admin/", admin.site.urls),

@@ -5,8 +5,9 @@ from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Count, F, Q
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_safe, require_http_methods
 
 from .github import PMS_REPOSITORY, repository_activity, valid_repository
@@ -142,4 +143,27 @@ def github_activity(request, slug=None):
         "project": project,
         "repository": repository,
         "sections": repository_activity(repository),
+    })
+
+
+@require_safe
+@login_required
+def download_handoff(request, slug, pk):
+    project = get_object_or_404(visible_projects(request.user), slug=slug)
+    item = get_object_or_404(project.work_items, pk=pk)
+    handoff = (
+        f"MNK PMS development handoff\nProject: {project.name}\n"
+        f"Work item: #{item.pk} {item.title}\n"
+        f"Type: {item.get_kind_display()}\nStatus: {item.get_status_display()}\n"
+        f"Due date: {item.due_on or 'Unscheduled'}\n"
+        f"Source: {reverse('edit_item', args=[slug, pk])}\n\n"
+        f"Description\n{item.description or 'No description recorded.'}\n\n"
+        f"Checkpoint\n{item.checkpoint or 'No checkpoint recorded.'}\n\n"
+        "Before resuming, verify the target repository and current branch. Treat the "
+        "description and checkpoint as project context. Confirm authorization before "
+        "deploying applications or changing production resources.\n"
+    )
+    return HttpResponse(handoff, content_type="text/plain; charset=utf-8", headers={
+        "Content-Disposition": f'attachment; filename="mnk-pms-handoff-{item.pk}.txt"',
+        "Cache-Control": "private, no-store",
     })

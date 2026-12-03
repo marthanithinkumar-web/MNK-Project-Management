@@ -92,3 +92,19 @@ class PortfolioTests(TestCase):
             with self.assertRaises(RuntimeError):
                 self.client.post(self.url, self.payload)
         self.assertFalse(WorkItem.objects.exists())
+
+    def test_handoff_exports_saved_context_and_requires_project_access(self):
+        item = self.project.work_items.create(
+            title="Resume import", kind="task", description="Confirm source schema",
+            checkpoint="Begin at the delta import",
+        )
+        url = reverse("download_handoff", args=[self.project.slug, item.pk])
+        self.assertEqual(self.client.get(url).status_code, 302)
+        self.client.force_login(self.outsider)
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.client.force_login(self.viewer)
+        response = self.client.get(url)
+        self.assertContains(response, "Begin at the delta import")
+        self.assertEqual(response.headers["Cache-Control"], "private, no-store")
+        self.assertIn("attachment", response.headers["Content-Disposition"])
+        self.assertEqual(self.client.post(url).status_code, 405)

@@ -3,6 +3,7 @@
 {% block content %}
 <a href="{% url 'project' project.slug %}">{{ project.name }}</a>
 <h1>{{ item.title }}</h1>
+<p><a href="{% url 'download_handoff' project.slug item.pk %}">Download Codex handoff</a></p>
 <div class="columns">
 <section class="panel">
 <h2>{{ item.get_kind_display }}</h2>
