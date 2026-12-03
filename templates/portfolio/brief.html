@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}AI project brief{% endblock %}
+{% block content %}
+<a href="{% url 'project' project.slug %}">{{ project.name }}</a>
+<h1>AI project brief</h1>
+<section class="panel">
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if choices %}
+<form method="post">
+{% csrf_token %}
+<fieldset><legend>Work items to include</legend>
+<p>Select up to {{ max_sources }} recent work items. Their titles, types, statuses and due dates will be sent to OpenAI.</p>
+{% for item in choices %}
+<label><input type="checkbox" name="sources" value="{{ item.pk }}"> {{ item.title }} · {{ item.get_status_display }}</label>
+{% endfor %}
+</fieldset>
+<p><button>Generate draft</button></p>
+</form>
+{% else %}<p>No eligible work items are available.</p>{% endif %}
+</section>
+{% if brief %}
+<section class="panel">
+<h2>Draft for review</h2>
+{% for title, entries in brief %}
+<h3>{{ title }}</h3>
+<ul>{% for entry in entries %}
+<li>{{ entry.text }}
+<span class="meta">Sources
+{% for item in entry.sources %}<a href="{% url 'edit_item' project.slug item.pk %}">#{{ item.pk }} {{ item.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+</span></li>
+{% empty %}<li>No points generated.</li>{% endfor %}</ul>
+{% endfor %}
+</section>
+{% endif %}
+{% endblock %}

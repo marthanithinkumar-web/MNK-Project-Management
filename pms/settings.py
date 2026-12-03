@@ -92,3 +92,8 @@ if not isinstance(PMS_DEPLOYMENT_PROVIDERS, dict):
 PMS_DATABASE_PROVIDERS = json.loads(os.getenv("PMS_DATABASE_PROVIDERS", "{}"))
 if not isinstance(PMS_DATABASE_PROVIDERS, dict):
     raise ImproperlyConfigured("PMS_DATABASE_PROVIDERS must be a JSON object.")
+
+PMS_OPENAI_API_KEY = os.getenv("PMS_OPENAI_API_KEY", "")
+PMS_OPENAI_MODEL = os.getenv("PMS_OPENAI_MODEL", "")
+PMS_AI_PROJECTS = frozenset(slug.strip() for slug in os.getenv("PMS_AI_PROJECTS", "").split(",")
+                            if slug.strip())

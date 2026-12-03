@@ -117,3 +117,18 @@ Retries within the week preserve reports already created.
 Project members can read stored reports from the project page. Each report
 records work counts at generation and audit activity during the previous UTC
 week. The command does not backfill missed weeks or send external messages.
+
+## AI project briefs
+
+To enable briefs for approved projects, set `PMS_AI_PROJECTS` to a comma-separated
+list of project slugs. Set `PMS_OPENAI_MODEL` to an approved model that supports
+Structured Outputs on the Responses API, and keep `PMS_OPENAI_API_KEY` in instance
+secrets. Leave the feature off until provider acceptance and project data-sharing
+approval are complete.
+
+Editors select up to 12 recent work items. Titles, record IDs, types, status and
+due dates are sent to OpenAI. Security items, memory notes, descriptions and
+checkpoints are excluded. Drafts cite selected records and are shown for review
+without writing to those records. Requests use a short cooldown per editor, per
+process. For multiworker deployments, configure a shared cache and an API
+project budget or usage controls.
