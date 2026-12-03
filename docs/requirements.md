@@ -10,7 +10,7 @@ Keep IDs stable. Update evidence and status in the PR that changes a requirement
 | PMS-04 | Requirements, tasks, roadmaps and milestones | Typed records, status, due dates and filters in baseline. Milestone roadmap orders by due date. Dependencies pending. |
 | PMS-05 | Persistent searchable memory | Project-scoped memory records with text search in baseline. Search performance and retention policy pending. |
 | PMS-06 | Development history and resumable tasks | Checkpoints and work item change history in baseline. Integration timeline and execution resumption pending. |
-| PMS-07 | Render and Vercel deployment monitoring | Pending. Display verified read-only status with freshness and provider error handling. |
+| PMS-07 | Render and Vercel deployment monitoring | Opt-in, project-scoped Render and Vercel deployment views with freshness and provider failure handling. Live acceptance remains pending approved provider resources and credentials. |
 | PMS-08 | Neon and Supabase database monitoring | Pending. Read authorized provider metrics without connecting to project production databases. |
 | PMS-09 | Bug tracking and security management | Typed bug and security work items in baseline. Confidential findings and triage workflows pending. |
 | PMS-10 | Automated schedules and progress reports | Pending. Durable scheduling, delivery, retries and idempotency. |

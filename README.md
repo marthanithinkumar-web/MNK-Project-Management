@@ -53,3 +53,28 @@ Save the current checkpoint and download the handoff from the work item.
 Use the file as project context in an authorized Codex session. The export
 contains the saved description and checkpoint, so share it within the same
 access scope as the work item.
+
+## Deployment monitoring
+
+Set `PMS_DEPLOYMENT_PROVIDERS` to a JSON object keyed by project slug. Each
+provider entry identifies an approved resource and names the secret environment
+variable that contains its token. For example:
+
+```json
+{
+  "posp": {
+    "render": {"service_id": "srv-example", "token_env": "PMS_RENDER_TOKEN_POSP"},
+    "vercel": {
+      "project_id": "prj_example",
+      "team_id": "team_example",
+      "token_env": "PMS_VERCEL_TOKEN_POSP"
+    }
+  }
+}
+```
+
+Use dedicated credentials with the narrowest available deployment read access.
+Omit `team_id` for personal Vercel projects. Project members can view up to five
+deployments per configured provider. The application calls the list endpoints and
+caches their results briefly. Verify each connection against an authorized test
+resource before enabling it for a managed project.
