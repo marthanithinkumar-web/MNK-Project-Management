@@ -88,3 +88,7 @@ PMS_GITHUB_APP_PRIVATE_KEY = os.getenv("PMS_GITHUB_APP_PRIVATE_KEY", "")
 PMS_DEPLOYMENT_PROVIDERS = json.loads(os.getenv("PMS_DEPLOYMENT_PROVIDERS", "{}"))
 if not isinstance(PMS_DEPLOYMENT_PROVIDERS, dict):
     raise ImproperlyConfigured("PMS_DEPLOYMENT_PROVIDERS must be a JSON object.")
+
+PMS_DATABASE_PROVIDERS = json.loads(os.getenv("PMS_DATABASE_PROVIDERS", "{}"))
+if not isinstance(PMS_DATABASE_PROVIDERS, dict):
+    raise ImproperlyConfigured("PMS_DATABASE_PROVIDERS must be a JSON object.")

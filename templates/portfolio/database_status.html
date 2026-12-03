@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Database status{% endblock %}
+{% block content %}
+<a href="{% url 'project' project.slug %}">{{ project.name }}</a>
+<h1>Database status</h1>
+{% if not sections %}<p>No database providers are configured for this project.</p>{% endif %}
+<div class="columns activity">
+{% for section in sections %}
+<section class="panel">
+<h2>{{ section.name }}</h2>
+{% if section.unavailable %}
+<p>Database status is unavailable. Check the connection or try again shortly.</p>
+{% else %}
+<p><strong>{{ section.data.status }}</strong></p>
+{% if section.data.pending %}<p>Pending state {{ section.data.pending }}</p>{% endif %}
+<p class="meta">Provider checked {{ section.checked_at|date:"j M Y H:i:s T" }}</p>
+{% endif %}
+</section>
+{% endfor %}
+</div>
+{% endblock %}

@@ -11,6 +11,7 @@ from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe, require_http_methods
 
+from .database_status import project_database_status
 from .deployments import project_deployments
 from .github import (
     PMS_REPOSITORY, Repository, activity_page, configured_repository, repository_activity,
@@ -104,6 +105,7 @@ def project_detail(request, slug):
         "github_repository": configured_repository(
             settings.PMS_GITHUB_REPOSITORIES.get(project.slug)
         ),
+        "database_configured": bool(settings.PMS_DATABASE_PROVIDERS.get(project.slug)),
         "deployment_configured": bool(settings.PMS_DEPLOYMENT_PROVIDERS.get(project.slug)),
         "events": project.events.select_related("item")[:12],
     })
@@ -187,4 +189,15 @@ def deployment_activity(request, slug):
     return render(request, "portfolio/deployments.html", {
         "project": project,
         "sections": project_deployments(project),
+    })
+
+
+@require_safe
+@login_required
+@never_cache
+def database_status(request, slug):
+    project = get_object_or_404(visible_projects(request.user), slug=slug)
+    return render(request, "portfolio/database_status.html", {
+        "project": project,
+        "sections": project_database_status(project),
     })
