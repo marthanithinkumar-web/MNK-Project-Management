@@ -1,0 +1,7 @@
+Django==5.2.15
+asgiref==3.13.0
+psycopg==3.3.9
+psycopg-binary==3.3.9
+sqlparse==0.6.1
+tzdata==2026.6
+whitenoise==6.12.0

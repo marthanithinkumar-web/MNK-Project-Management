@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<a href="{% url 'project' project.slug %}">{{ project.name }}</a>
+<h1>{{ item.title }}</h1>
+<div class="columns">
+<section class="panel">
+<h2>{{ item.get_kind_display }}</h2>
+{% if editable %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save changes</button></form>
+{% else %}
+<p>{{ item.get_status_display }}{% if item.due_on %} · Due {{ item.due_on|date:"j M Y" }}{% endif %}</p>
+<h3>Description</h3><p class="preserve">{{ item.description|default:"No description." }}</p>
+<h3>Checkpoint</h3><p class="preserve">{{ item.checkpoint|default:"No checkpoint." }}</p>
+{% endif %}
+</section>
+<section class="panel">
+<h2>Development history</h2>
+<ul class="records">{% for event in history %}
+<li><details><summary>{{ event.actor_label }} {{ event.action }} this item</summary>
+<p class="meta">{{ event.timestamp|date:"j M Y H:i T" }}</p>
+{% for field, change in event.changes.items %}
+<p class="preserve"><strong>{{ field|capfirst }}</strong><br>Before: {{ change.before|default:"Empty" }}<br>After: {{ change.after|default:"Empty" }}</p>
+{% endfor %}</details></li>
+{% empty %}<li>No history yet.</li>{% endfor %}</ul>
+{% include "portfolio/pagination.html" with page=history %}
+</section>
+</div>
+{% endblock %}

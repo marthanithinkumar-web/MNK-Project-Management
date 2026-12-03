@@ -1,0 +1,122 @@
+from django import forms
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
+from django.db import transaction
+from django.db.models import Count, Q
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_safe, require_http_methods
+
+from .models import AuditEvent, Membership, Project, WorkItem
+
+
+class WorkItemForm(forms.ModelForm):
+    class Meta:
+        model = WorkItem
+        fields = ("kind", "title", "description", "checkpoint", "status", "due_on")
+        widgets = {
+            "due_on": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "description": forms.Textarea(attrs={"rows": 4}),
+            "checkpoint": forms.Textarea(attrs={"rows": 3}),
+        }
+
+
+def visible_projects(user):
+    projects = Project.objects.all()
+    if user.is_superuser:
+        return projects
+    return projects.filter(memberships__user=user)
+
+
+def can_edit(user, project):
+    return user.is_superuser or project.memberships.filter(
+        user=user, role=Membership.Role.EDITOR
+    ).exists()
+
+
+def snapshot(item):
+    return {field: str(getattr(item, field) or "") for field in WorkItemForm.Meta.fields}
+
+
+def record_change(user, item, action, before):
+    after = snapshot(item)
+    changes = {
+        field: {"before": before.get(field, ""), "after": value}
+        for field, value in after.items() if before.get(field, "") != value
+    }
+    AuditEvent.objects.create(
+        project=item.project, item=item, actor=user, actor_label=user.get_username(),
+        action=action, changes=changes,
+    )
+
+
+@require_safe
+@login_required
+def dashboard(request):
+    projects = visible_projects(request.user).annotate(
+        open_count=Count("work_items", filter=~Q(work_items__status=WorkItem.Status.DONE)
+                         & ~Q(work_items__kind=WorkItem.Kind.NOTE), distinct=True),
+        blocked_count=Count("work_items", filter=Q(work_items__status=WorkItem.Status.BLOCKED)
+                            & ~Q(work_items__kind=WorkItem.Kind.NOTE), distinct=True),
+    )
+    return render(request, "portfolio/dashboard.html", {"projects": projects})
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+@login_required
+def project_detail(request, slug):
+    project = get_object_or_404(visible_projects(request.user), slug=slug)
+    editable = can_edit(request.user, project)
+    form = WorkItemForm()
+    if request.method == "POST":
+        if not editable:
+            raise PermissionDenied
+        form = WorkItemForm(request.POST)
+        if form.is_valid():
+            with transaction.atomic():
+                item = form.save(commit=False)
+                item.project = project
+                item.save()
+                record_change(request.user, item, "created", {})
+            return redirect("project", slug=slug)
+    query = request.GET.get("q", "").strip()[:200]
+    kind = request.GET.get("kind", "")
+    items = project.work_items.all()
+    if kind in WorkItem.Kind.values:
+        items = items.filter(kind=kind)
+    if query:
+        items = items.filter(Q(title__icontains=query) | Q(description__icontains=query)
+                             | Q(checkpoint__icontains=query))
+    page = Paginator(items, 25).get_page(request.GET.get("page"))
+    return render(request, "portfolio/project.html", {
+        "project": project, "page": page, "form": form, "editable": editable,
+        "query": query, "kind": kind, "kinds": WorkItem.Kind.choices,
+        "events": project.events.select_related("item")[:12],
+    })
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+@login_required
+def edit_item(request, slug, pk):
+    project = get_object_or_404(visible_projects(request.user), slug=slug)
+    editable = can_edit(request.user, project)
+    if request.method == "POST":
+        if not editable:
+            raise PermissionDenied
+        with transaction.atomic():
+            item = get_object_or_404(project.work_items.select_for_update(), pk=pk)
+            before = snapshot(item)
+            form = WorkItemForm(request.POST, instance=item)
+            if form.is_valid():
+                if snapshot(item) != before:
+                    form.save()
+                    record_change(request.user, item, "updated", before)
+                return redirect("edit_item", slug=slug, pk=pk)
+    else:
+        item = get_object_or_404(project.work_items, pk=pk)
+        form = WorkItemForm(instance=item)
+    history = Paginator(item.auditevent_set.all(), 25).get_page(request.GET.get("page"))
+    return render(request, "portfolio/item.html", {
+        "project": project, "item": item, "form": form, "editable": editable,
+        "history": history,
+    })

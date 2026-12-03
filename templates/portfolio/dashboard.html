@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Project portfolio</h1>
+<div class="cards">
+{% for project in projects %}
+<a class="panel card" href="{% url 'project' project.slug %}">
+<h2>{{ project.name }}</h2>
+<div class="metrics"><span><strong>{{ project.open_count }}</strong> open</span><span><strong>{{ project.blocked_count }}</strong> blocked</span></div>
+</a>
+{% empty %}<p>You have no project access. Contact a portfolio administrator.</p>{% endfor %}
+</div>
+{% endblock %}
