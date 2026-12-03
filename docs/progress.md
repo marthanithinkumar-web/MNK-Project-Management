@@ -9,3 +9,8 @@
 - Resume with private GitHub App integration and staging verification. Provider connections, AI, automated reporting and production deployment are tracked in the requirements register.
 - Added read-only GitHub activity for MNK PMS and optional authorized public project mappings. Added a due-date ordered milestone view and regression tests for connector output, caching, provider failure and access boundaries.
 - Added a downloadable work item handoff with the saved checkpoint, source path and scope reminders for manual use in Codex.
+
+### GitHub activity increment
+
+- Added independent pagination, bounded page numbers and cache isolation between public and App-backed activity.
+- Added opt-in GitHub App authentication with a short-lived token confined to one repository. Automated tests verify signed JWTs and token scope. Live private verification requires an approved installation.
