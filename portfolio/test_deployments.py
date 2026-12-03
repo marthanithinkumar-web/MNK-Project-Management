@@ -27,7 +27,7 @@ class DeploymentTests(TestCase):
         Membership.objects.create(project=self.project, user=self.user, role="viewer")
         self.client.force_login(self.user)
 
-    @patch("portfolio.deployments._fetch")
+    @patch("portfolio.deployments.fetch_json")
     def test_route_blocks_unauthorized_provider_requests(self, fetch):
         self.assertEqual(self.client.get(self.url).status_code, 302)
         self.client.force_login(self.user)
@@ -35,7 +35,7 @@ class DeploymentTests(TestCase):
         fetch.assert_not_called()
 
     @patch.dict("os.environ", {"PMS_RENDER_TOKEN_TEST": "render", "PMS_VERCEL_TOKEN_TEST": "vercel"})
-    @patch("portfolio.deployments._fetch")
+    @patch("portfolio.deployments.fetch_json")
     def test_renders_scoped_data_and_caches(self, fetch):
         self.grant_access()
         fetch.side_effect = [
@@ -60,7 +60,7 @@ class DeploymentTests(TestCase):
         )
 
     @patch.dict("os.environ", {"PMS_RENDER_TOKEN_TEST": "render", "PMS_VERCEL_TOKEN_TEST": "vercel"})
-    @patch("portfolio.deployments._fetch")
+    @patch("portfolio.deployments.fetch_json")
     def test_one_provider_failure_preserves_other_provider_results(self, fetch):
         self.grant_access()
         fetch.side_effect = [URLError("provider down"), {"deployments": []}]
@@ -71,7 +71,7 @@ class DeploymentTests(TestCase):
     @override_settings(PMS_DEPLOYMENT_PROVIDERS={"posp": {
         "render": {"service_id": "srv-example", "token_env": "PMS_SECRET_KEY"},
     }})
-    @patch("portfolio.deployments._fetch")
+    @patch("portfolio.deployments.fetch_json")
     def test_general_application_secrets_cannot_be_used_as_provider_tokens(self, fetch):
         self.grant_access()
         self.assertContains(self.client.get(self.url), "Deployment data is unavailable")

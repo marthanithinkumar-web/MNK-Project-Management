@@ -78,3 +78,29 @@ Omit `team_id` for personal Vercel projects. Project members can view up to five
 deployments per configured provider. The application calls the list endpoints and
 caches their results briefly. Verify each connection against an authorized test
 resource before enabling it for a managed project.
+
+## Database monitoring
+
+Set `PMS_DATABASE_PROVIDERS` to a JSON object keyed by project slug.
+
+```json
+{
+  "posp": {
+    "neon": {
+      "project_id": "example-project",
+      "endpoint_id": "ep-example",
+      "token_env": "PMS_NEON_TOKEN_POSP"
+    },
+    "supabase": {
+      "project_ref": "exampleproject",
+      "token_env": "PMS_SUPABASE_TOKEN_POSP"
+    }
+  }
+}
+```
+
+Use management credentials with the narrowest resource and read scopes.
+The Neon card shows the configured compute state. The Supabase card shows the
+Management API health status for the database service. These views use HTTPS
+management requests. Verify each with an approved test resource before enabling
+it for a managed project.

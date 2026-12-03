@@ -19,3 +19,8 @@
 
 - Added project-scoped deployment views for Render and Vercel with explicit resource mappings, separate provider secret references, short-lived caching, and independent failure messages.
 - Automated tests exercise resource filtering, the access boundary, caching, status rendering and provider failures. Live testing requires approved test resources and read credentials. No managed application or database was changed.
+
+### Database status increment
+
+- Added Neon compute state and Supabase database health via read-only management APIs, with project permissions, cached results and provider failure messages.
+- Covered authorization, provider filtering, caching and failure handling with automated tests. Live acceptance and operational metrics remain open.

@@ -13,7 +13,7 @@
 {% else %}
 <p class="meta">Checked {{ section.checked_at|date:"j M Y H:i:s T" }} · Up to 5 deployments</p>
 <ul class="records">
-{% for row in section.rows %}
+{% for row in section.data %}
 <li><strong>{{ row.status }}</strong>{% if row.environment %} · {{ row.environment }}{% endif %}
 <span class="meta">{{ row.id }}{% if row.created_at %} · {{ row.created_at|date:"j M Y H:i T" }}{% endif %}</span></li>
 {% empty %}<li>No deployments returned.</li>{% endfor %}

@@ -8,6 +8,7 @@ urlpatterns = [
     path("", views.dashboard, name="dashboard"),
     path("github/", views.github_activity, name="github"),
     path("projects/<slug:slug>/github/", views.github_activity, name="project_github"),
+    path("projects/<slug:slug>/database-status/", views.database_status, name="database_status"),
     path("projects/<slug:slug>/deployments/", views.deployment_activity, name="deployments"),
     path("projects/<slug:slug>/", views.project_detail, name="project"),
     path("projects/<slug:slug>/work/<int:pk>/", views.edit_item, name="edit_item"),
