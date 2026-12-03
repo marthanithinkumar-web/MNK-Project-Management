@@ -1,5 +1,6 @@
 from django import forms
 from django.conf import settings
+from django.core.cache import cache
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
@@ -11,6 +12,7 @@ from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe, require_http_methods
 
+from . import briefs
 from .database_status import project_database_status
 from .deployments import project_deployments
 from .github import (
@@ -105,6 +107,7 @@ def project_detail(request, slug):
         "github_repository": configured_repository(
             settings.PMS_GITHUB_REPOSITORIES.get(project.slug)
         ),
+        "ai_brief_enabled": editable and briefs.enabled(project),
         "database_configured": bool(settings.PMS_DATABASE_PROVIDERS.get(project.slug)),
         "deployment_configured": bool(settings.PMS_DEPLOYMENT_PROVIDERS.get(project.slug)),
         "events": project.events.select_related("item")[:12],
@@ -210,3 +213,39 @@ def weekly_reports(request, slug):
     project = get_object_or_404(visible_projects(request.user), slug=slug)
     page = Paginator(project.weekly_reports.all(), 20).get_page(request.GET.get("page"))
     return render(request, "portfolio/reports.html", {"project": project, "page": page})
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+@login_required
+@never_cache
+def project_brief(request, slug):
+    project = get_object_or_404(visible_projects(request.user), slug=slug)
+    if not can_edit(request.user, project):
+        raise PermissionDenied
+    if not briefs.enabled(project):
+        raise Http404
+
+    choices = {str(item.pk): item for item in briefs.candidate_items(project)[:briefs.VISIBLE_SOURCES]}
+    context = {"project": project, "choices": choices.values(), "max_sources": briefs.MAX_SOURCES}
+    status = 200
+    if request.method == "POST":
+        ids = request.POST.getlist("sources")
+        if not 1 <= len(ids) <= briefs.MAX_SOURCES or set(ids) - choices.keys():
+            context["error"] = "Select eligible work items from this project."
+            status = 400
+        elif not cache.add(f"ai-brief:{request.user.pk}", True, timeout=30):
+            context["error"] = "Wait 30 seconds between brief requests."
+            status = 429
+        else:
+            try:
+                brief = briefs.generate_brief([choices[pk] for pk in dict.fromkeys(ids)])
+            except briefs.BriefUnavailable:
+                context["error"] = "The AI provider did not return a usable brief. Try again shortly."
+                status = 502
+            else:
+                context["brief"] = (
+                    ("Summary", brief["summary"]),
+                    ("Risks and uncertainties", brief["risks"]),
+                    ("Proposed next steps", brief["next_steps"]),
+                )
+    return render(request, "portfolio/brief.html", context, status=status)

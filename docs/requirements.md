@@ -14,8 +14,8 @@ Keep IDs stable. Update evidence and status in the PR that changes a requirement
 | PMS-08 | Neon and Supabase database monitoring | Opt-in Neon compute state and Supabase database health from provider management APIs. Live acceptance, operational metrics and history pending. |
 | PMS-09 | Bug tracking and security management | Typed bug and security work items in baseline. Confidential findings and triage workflows pending. |
 | PMS-10 | Automated schedules and progress reports | Opt-in weekly snapshots with project-scoped history and an idempotent scheduler command. Hosted scheduler, delivery and operational retry verification pending. |
-| PMS-11 | AI project manager | Pending. Source-attributed project briefs and proposals, project permission enforcement, and human approval for actions. |
+| PMS-11 | AI project manager | Opt-in, editor-only briefs and proposed next steps with source links restricted to selected project work. Live provider acceptance and approval workflows for actions pending. |
 | PMS-12 | Infrastructure and API cost monitoring | Pending. Authorized provider usage, time periods, breakdowns and freshness. |
-| PMS-13 | Responsive desktop and mobile | Responsive CSS included. Browser and accessibility verification pending. |
+| PMS-13 | Responsive desktop and mobile | Project and report pages verified in browser at 390 px and 1280 px. Broader accessibility and browser coverage pending. |
 | PMS-14 | Secure authentication, permissions and audit logs | Session login, project Viewer/Editor grants, CSRF and transactional work item history in baseline. Identity hardening, access-change logging and retention pending. |
 | PMS-15 | Independent infrastructure and GitHub continuity | Dedicated PMS configuration, this register, roadmap and progress log. Deploy only PMS with its own resources. |

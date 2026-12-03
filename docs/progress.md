@@ -29,3 +29,9 @@
 
 - Added opt-in PostgreSQL/SQLite report storage, a repeatable scheduler command, and project-scoped report history.
 - Verified opt-in, repeat runs, project isolation, overdue counts, UTC week boundaries and previous-week activity. Hosted scheduling and delivery remain pending.
+
+### AI project briefs increment
+
+- Added opt-in, editor-only advisory drafts from selected work metadata, with application-validated source links and no automatic writes.
+- Automated tests cover project boundaries, CSRF, excluded source types, minimal provider payload, output validation and repeated requests. Live acceptance requires a dedicated API project and an approved model.
+- The previous release passed an authenticated browser smoke check for project and report pages at 390 px and 1280 px.
