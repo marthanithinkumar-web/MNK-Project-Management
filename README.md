@@ -104,3 +104,16 @@ The Neon card shows the configured compute state. The Supabase card shows the
 Management API health status for the database service. These views use HTTPS
 management requests. Verify each with an approved test resource before enabling
 it for a managed project.
+
+## Weekly progress reports
+
+Enable **Weekly reports** for each project in Administration. Run
+`python manage.py generate_weekly_reports` with the same settings as the PMS
+web service. Schedule that command daily in the hosting scheduler. It writes at
+most one report per project for the current Monday-based UTC week. If a project
+write fails, the command continues with other projects and exits with an error.
+Retries within the week preserve reports already created.
+
+Project members can read stored reports from the project page. Each report
+records work counts at generation and audit activity during the previous UTC
+week. The command does not backfill missed weeks or send external messages.

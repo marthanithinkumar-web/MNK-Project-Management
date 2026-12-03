@@ -5,6 +5,7 @@ from django.db import models
 class Project(models.Model):
     name = models.CharField(max_length=120)
     slug = models.SlugField(unique=True)
+    weekly_reports_enabled = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["name"]
@@ -67,3 +68,21 @@ class AuditEvent(models.Model):
 
     class Meta:
         ordering = ["-timestamp", "-pk"]
+
+
+class WeeklyReport(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.PROTECT, related_name="weekly_reports")
+    week_start = models.DateField()
+    generated_at = models.DateTimeField()
+    planned = models.PositiveIntegerField()
+    active = models.PositiveIntegerField()
+    blocked = models.PositiveIntegerField()
+    done = models.PositiveIntegerField()
+    overdue = models.PositiveIntegerField()
+    activity_count = models.PositiveIntegerField()
+
+    class Meta:
+        ordering = ["-week_start"]
+        constraints = [
+            models.UniqueConstraint(fields=["project", "week_start"], name="unique_project_report_week")
+        ]
