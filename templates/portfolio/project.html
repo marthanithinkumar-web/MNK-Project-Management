@@ -3,7 +3,7 @@
 {% block content %}
 <a href="{% url 'dashboard' %}">Project portfolio</a>
 <h1>{{ project.name }}</h1>
-<p><a href="{% url 'project' project.slug %}?kind=milestone">Milestone roadmap</a>{% if github_repository %} · <a href="{% url 'project_github' project.slug %}">GitHub activity</a>{% endif %}{% if deployment_configured %} · <a href="{% url 'deployments' project.slug %}">Deployments</a>{% endif %}{% if database_configured %} · <a href="{% url 'database_status' project.slug %}">Database status</a>{% endif %}</p>
+<p><a href="{% url 'project' project.slug %}?kind=milestone">Milestone roadmap</a> · <a href="{% url 'weekly_reports' project.slug %}">Weekly reports</a>{% if github_repository %} · <a href="{% url 'project_github' project.slug %}">GitHub activity</a>{% endif %}{% if deployment_configured %} · <a href="{% url 'deployments' project.slug %}">Deployments</a>{% endif %}{% if database_configured %} · <a href="{% url 'database_status' project.slug %}">Database status</a>{% endif %}</p>
 <div class="columns">
 <section class="panel">
 <h2>Work and project memory</h2>

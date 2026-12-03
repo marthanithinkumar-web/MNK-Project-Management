@@ -24,3 +24,8 @@
 
 - Added Neon compute state and Supabase database health via read-only management APIs, with project permissions, cached results and provider failure messages.
 - Covered authorization, provider filtering, caching and failure handling with automated tests. Live acceptance and operational metrics remain open.
+
+### Weekly reporting increment
+
+- Added opt-in PostgreSQL/SQLite report storage, a repeatable scheduler command, and project-scoped report history.
+- Verified opt-in, repeat runs, project isolation, overdue counts, UTC week boundaries and previous-week activity. Hosted scheduling and delivery remain pending.

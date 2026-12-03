@@ -10,7 +10,7 @@ class MembershipInline(admin.TabularInline):
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ("name", "slug")
+    list_display = ("name", "slug", "weekly_reports_enabled")
     inlines = [MembershipInline]
     prepopulated_fields = {"slug": ("name",)}
 

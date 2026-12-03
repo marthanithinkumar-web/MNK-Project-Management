@@ -201,3 +201,12 @@ def database_status(request, slug):
         "project": project,
         "sections": project_database_status(project),
     })
+
+
+@require_safe
+@login_required
+@never_cache
+def weekly_reports(request, slug):
+    project = get_object_or_404(visible_projects(request.user), slug=slug)
+    page = Paginator(project.weekly_reports.all(), 20).get_page(request.GET.get("page"))
+    return render(request, "portfolio/reports.html", {"project": project, "page": page})

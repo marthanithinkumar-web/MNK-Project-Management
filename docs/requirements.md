@@ -13,7 +13,7 @@ Keep IDs stable. Update evidence and status in the PR that changes a requirement
 | PMS-07 | Render and Vercel deployment monitoring | Opt-in, project-scoped Render and Vercel deployment views with freshness and provider failure handling. Live acceptance remains pending approved provider resources and credentials. |
 | PMS-08 | Neon and Supabase database monitoring | Opt-in Neon compute state and Supabase database health from provider management APIs. Live acceptance, operational metrics and history pending. |
 | PMS-09 | Bug tracking and security management | Typed bug and security work items in baseline. Confidential findings and triage workflows pending. |
-| PMS-10 | Automated schedules and progress reports | Pending. Durable scheduling, delivery, retries and idempotency. |
+| PMS-10 | Automated schedules and progress reports | Opt-in weekly snapshots with project-scoped history and an idempotent scheduler command. Hosted scheduler, delivery and operational retry verification pending. |
 | PMS-11 | AI project manager | Pending. Source-attributed project briefs and proposals, project permission enforcement, and human approval for actions. |
 | PMS-12 | Infrastructure and API cost monitoring | Pending. Authorized provider usage, time periods, breakdowns and freshness. |
 | PMS-13 | Responsive desktop and mobile | Responsive CSS included. Browser and accessibility verification pending. |

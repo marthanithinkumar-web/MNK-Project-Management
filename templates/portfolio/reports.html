@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Weekly progress reports{% endblock %}
+{% block content %}
+<a href="{% url 'project' project.slug %}">{{ project.name }}</a>
+<h1>Weekly progress reports</h1>
+<section class="panel">
+{% if not project.weekly_reports_enabled %}<p>Automatic report generation is disabled for this project.</p>{% endif %}
+<p class="meta">Work counts are captured when the report is generated. Activity counts cover the previous Monday through Sunday in UTC.</p>
+<ul class="records">
+{% for report in page %}
+<li><details>
+<summary>Week of {{ report.week_start|date:"j M Y" }}</summary>
+<p class="meta">Generated {{ report.generated_at|date:"j M Y H:i T" }}</p>
+<dl>
+<dt>Planned</dt><dd>{{ report.planned }}</dd>
+<dt>In progress</dt><dd>{{ report.active }}</dd>
+<dt>Blocked</dt><dd>{{ report.blocked }}</dd>
+<dt>Completed</dt><dd>{{ report.done }}</dd>
+<dt>Overdue</dt><dd>{{ report.overdue }}</dd>
+<dt>Previous week’s recorded work changes</dt><dd>{{ report.activity_count }}</dd>
+</dl>
+</details></li>
+{% empty %}<li>No reports have been generated.</li>{% endfor %}
+</ul>
+{% include "portfolio/pagination.html" %}
+</section>
+{% endblock %}
