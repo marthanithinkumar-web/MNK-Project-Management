@@ -81,3 +81,6 @@ if os.getenv("PMS_TRUST_TLS_PROXY") == "1":
 PMS_GITHUB_REPOSITORIES = json.loads(os.getenv("PMS_GITHUB_REPOSITORIES", "{}"))
 if not isinstance(PMS_GITHUB_REPOSITORIES, dict):
     raise ImproperlyConfigured("PMS_GITHUB_REPOSITORIES must be a JSON object.")
+
+PMS_GITHUB_APP_CLIENT_ID = os.getenv("PMS_GITHUB_APP_CLIENT_ID", "")
+PMS_GITHUB_APP_PRIVATE_KEY = os.getenv("PMS_GITHUB_APP_PRIVATE_KEY", "")

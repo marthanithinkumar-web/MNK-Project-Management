@@ -8,9 +8,12 @@ from django.db.models import Count, F, Q
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe, require_http_methods
 
-from .github import PMS_REPOSITORY, repository_activity, valid_repository
+from .github import (
+    PMS_REPOSITORY, Repository, activity_page, configured_repository, repository_activity,
+)
 from .models import AuditEvent, Membership, Project, WorkItem
 
 
@@ -97,7 +100,9 @@ def project_detail(request, slug):
     return render(request, "portfolio/project.html", {
         "project": project, "page": page, "form": form, "editable": editable,
         "query": query, "kind": kind, "kinds": WorkItem.Kind.choices,
-        "github_repository": settings.PMS_GITHUB_REPOSITORIES.get(project.slug),
+        "github_repository": configured_repository(
+            settings.PMS_GITHUB_REPOSITORIES.get(project.slug)
+        ),
         "events": project.events.select_related("item")[:12],
     })
 
@@ -131,20 +136,23 @@ def edit_item(request, slug, pk):
 
 @require_safe
 @login_required
+@never_cache
 def github_activity(request, slug=None):
     project = None
-    repository = PMS_REPOSITORY
+    repository = Repository(PMS_REPOSITORY)
     if slug is not None:
         project = get_object_or_404(visible_projects(request.user), slug=slug)
-        repository = settings.PMS_GITHUB_REPOSITORIES.get(slug)
-        if not valid_repository(repository):
+        repository = configured_repository(settings.PMS_GITHUB_REPOSITORIES.get(slug))
+        if repository is None:
             raise Http404
+
+    runs_page = activity_page(request.GET.get("runs_page"))
+    pulls_page = activity_page(request.GET.get("pulls_page"))
     return render(request, "portfolio/github.html", {
         "project": project,
-        "repository": repository,
-        "sections": repository_activity(repository),
+        "repository": repository.name,
+        "sections": repository_activity(repository, runs_page, pulls_page),
     })
-
 
 @require_safe
 @login_required

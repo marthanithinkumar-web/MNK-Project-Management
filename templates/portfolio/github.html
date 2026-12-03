@@ -17,6 +17,19 @@
 <li><a href="{{ row.url }}">{{ row.title }}</a><span class="meta">{{ row.detail }}</span></li>
 {% empty %}<li>No results returned.</li>{% endfor %}</ul>
 {% endif %}
+{% if section.page > 1 or section.next_page %}
+<nav class="pagination" aria-label="{{ section.name }} pagination">
+{% if section.page > 1 %}
+  {% if section.key == "runs_page" %}<a href="{% querystring runs_page=section.page|add:'-1' %}">Previous</a>
+  {% else %}<a href="{% querystring pulls_page=section.page|add:'-1' %}">Previous</a>{% endif %}
+{% endif %}
+<span>Page {{ section.page }}</span>
+{% if section.next_page %}
+  {% if section.key == "runs_page" %}<a href="{% querystring runs_page=section.next_page %}">Next</a>
+  {% else %}<a href="{% querystring pulls_page=section.next_page %}">Next</a>{% endif %}
+{% endif %}
+</nav>
+{% endif %}
 </section>
 {% endfor %}
 </div>

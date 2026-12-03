@@ -27,12 +27,25 @@ This baseline is for development and verification. See the deployment acceptance
 
 ## GitHub monitoring
 
-The portfolio links to recent workflow runs and open pull requests for MNK PMS.
-An operator can map approved public repositories to project slugs via
-`PMS_GITHUB_REPOSITORIES`, a JSON object such as `{"posp":"owner/repository"}`.
-Project activity requires project membership or superuser access. Results are
-limited to ten per section. Requests use GitHub's unauthenticated public API
-and share a short per-process cache.
+The portfolio links to workflow runs and open pull requests for MNK PMS.
+Each list has independent pagination and displays the last successful fetch time.
+Public repositories use the unauthenticated GitHub API.
+
+Set `PMS_GITHUB_REPOSITORIES` to a JSON object keyed by project slug. Preserve
+existing public mappings such as `{"posp":"owner/repository"}`. For an approved
+GitHub App installation, use a mapping such as
+`{"posp":{"name":"owner/repository","installation_id":123,"repository_id":456}}`
+with the numeric installation and repository IDs.
+
+Configure the App with read access to Actions, Pull requests, and Metadata and
+install it only on authorized repositories. Store the client ID and PEM-encoded
+private key in the instance secrets as `PMS_GITHUB_APP_CLIENT_ID` and
+`PMS_GITHUB_APP_PRIVATE_KEY`. Keep the original PEM line breaks. The service
+requests a short-lived token restricted to the configured repository and read
+permissions. Project activity requires membership or superuser access. Rotate
+the key and restart the service to clear cached activity when revoking an
+installation. The App authentication path requires a live acceptance check with
+an authorized installation before enabling it in production.
 
 ## Resume a work item in Codex
 
