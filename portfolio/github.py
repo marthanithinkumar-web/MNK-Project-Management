@@ -3,12 +3,14 @@ import re
 from dataclasses import dataclass
 from time import time
 from urllib.error import URLError
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import Request, build_opener
 
 import jwt
 from django.conf import settings
 from django.core.cache import cache
 from django.utils import timezone
+
+from .provider_http import NoRedirect
 
 
 REPOSITORY = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}")
@@ -43,11 +45,6 @@ def activity_page(value):
     if value and re.fullmatch(r"[0-9]{1,3}", value):
         return min(MAX_PAGE, max(1, int(value)))
     return 1
-
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
 
 
 def _request(path, *, token=None, payload=None):

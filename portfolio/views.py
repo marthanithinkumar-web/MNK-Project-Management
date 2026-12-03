@@ -11,6 +11,7 @@ from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe, require_http_methods
 
+from .deployments import project_deployments
 from .github import (
     PMS_REPOSITORY, Repository, activity_page, configured_repository, repository_activity,
 )
@@ -103,6 +104,7 @@ def project_detail(request, slug):
         "github_repository": configured_repository(
             settings.PMS_GITHUB_REPOSITORIES.get(project.slug)
         ),
+        "deployment_configured": bool(settings.PMS_DEPLOYMENT_PROVIDERS.get(project.slug)),
         "events": project.events.select_related("item")[:12],
     })
 
@@ -174,4 +176,15 @@ def download_handoff(request, slug, pk):
     return HttpResponse(handoff, content_type="text/plain; charset=utf-8", headers={
         "Content-Disposition": f'attachment; filename="mnk-pms-handoff-{item.pk}.txt"',
         "Cache-Control": "private, no-store",
+    })
+
+
+@require_safe
+@login_required
+@never_cache
+def deployment_activity(request, slug):
+    project = get_object_or_404(visible_projects(request.user), slug=slug)
+    return render(request, "portfolio/deployments.html", {
+        "project": project,
+        "sections": project_deployments(project),
     })

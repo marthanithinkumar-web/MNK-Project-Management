@@ -14,3 +14,8 @@
 
 - Added independent pagination, bounded page numbers and cache isolation between public and App-backed activity.
 - Added opt-in GitHub App authentication with a short-lived token confined to one repository. Automated tests verify signed JWTs and token scope. Live private verification requires an approved installation.
+
+### Deployment monitoring increment
+
+- Added project-scoped deployment views for Render and Vercel with explicit resource mappings, separate provider secret references, short-lived caching, and independent failure messages.
+- Automated tests exercise resource filtering, the access boundary, caching, status rendering and provider failures. Live testing requires approved test resources and read credentials. No managed application or database was changed.

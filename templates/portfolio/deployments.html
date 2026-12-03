@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Deployments{% endblock %}
+{% block content %}
+<a href="{% url 'project' project.slug %}">{{ project.name }}</a>
+<h1>Deployments</h1>
+{% if not sections %}<p>No deployment providers are configured for this project.</p>{% endif %}
+<div class="columns activity">
+{% for section in sections %}
+<section class="panel">
+<h2>{{ section.name }}</h2>
+{% if section.unavailable %}
+<p>Deployment data is unavailable. Check the connection or try again shortly.</p>
+{% else %}
+<p class="meta">Checked {{ section.checked_at|date:"j M Y H:i:s T" }} · Up to 5 deployments</p>
+<ul class="records">
+{% for row in section.rows %}
+<li><strong>{{ row.status }}</strong>{% if row.environment %} · {{ row.environment }}{% endif %}
+<span class="meta">{{ row.id }}{% if row.created_at %} · {{ row.created_at|date:"j M Y H:i T" }}{% endif %}</span></li>
+{% empty %}<li>No deployments returned.</li>{% endfor %}
+</ul>
+{% endif %}
+</section>
+{% endfor %}
+</div>
+{% endblock %}
