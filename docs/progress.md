@@ -42,3 +42,8 @@
 
 - Added separate liveness and database readiness paths, a supported WSGI server, and a dedicated staging procedure.
 - Verified both probes through Waitress against the isolated checkout database. Production settings passed Django deployment checks with the optional HSTS directives explicitly enabled for the check. Hosted staging still requires dedicated infrastructure and domain policy.
+
+### Project access audit increment
+
+- Project administration now records membership grants, role changes and revocations in the transaction that updates access. Superusers can review the records through a read-only admin view.
+- Tests cover the normal admin save flow, unchanged grants, rollback on audit failure and protection from deletion in the admin. Account-wide lifecycle auditing remains open.

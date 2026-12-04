@@ -86,3 +86,16 @@ class WeeklyReport(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["project", "week_start"], name="unique_project_report_week")
         ]
+
+
+class AccessAuditEvent(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.PROTECT, related_name="access_events")
+    actor_label = models.CharField(max_length=150)
+    target_user_id = models.PositiveBigIntegerField()
+    target_label = models.CharField(max_length=150)
+    previous_role = models.CharField(max_length=10, choices=Membership.Role.choices, blank=True)
+    new_role = models.CharField(max_length=10, choices=Membership.Role.choices, blank=True)
+    timestamp = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-timestamp", "-pk"]
