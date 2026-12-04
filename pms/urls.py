@@ -4,7 +4,11 @@ from django.urls import path
 
 from portfolio import views
 
+from . import health
+
 urlpatterns = [
+    path("health/live/", health.live, name="health_live"),
+    path("health/ready/", health.ready, name="health_ready"),
     path("", views.dashboard, name="dashboard"),
     path("github/", views.github_activity, name="github"),
     path("projects/<slug:slug>/github/", views.github_activity, name="project_github"),

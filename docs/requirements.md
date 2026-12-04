@@ -18,4 +18,4 @@ Keep IDs stable. Update evidence and status in the PR that changes a requirement
 | PMS-12 | Infrastructure and API cost monitoring | Pending. Authorized provider usage, time periods, breakdowns and freshness. |
 | PMS-13 | Responsive desktop and mobile | Project and report pages verified in browser at 390 px and 1280 px. Broader accessibility and browser coverage pending. |
 | PMS-14 | Secure authentication, permissions and audit logs | Session login, project Viewer/Editor grants, CSRF and transactional work item history in baseline. Identity hardening, access-change logging and retention pending. |
-| PMS-15 | Independent infrastructure and GitHub continuity | Dedicated PMS configuration, this register, roadmap and progress log. Deploy only PMS with its own resources. |
+| PMS-15 | Independent infrastructure and GitHub continuity | Dedicated PMS configuration, permanent GitHub documentation, WSGI launch instructions, liveness and database readiness checks. Hosted staging and recovery validation pending. |
