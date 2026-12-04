@@ -132,3 +132,5 @@ checkpoints are excluded. Drafts cite selected records and are shown for review
 without writing to those records. Requests use a short cooldown per editor, per
 process. For multiworker deployments, configure a shared cache and an API
 project budget or usage controls.
+
+See [Dedicated MNK PMS staging](docs/staging.md) for the release and health-check procedure.

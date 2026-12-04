@@ -35,3 +35,10 @@
 - Added opt-in, editor-only advisory drafts from selected work metadata, with application-validated source links and no automatic writes.
 - Automated tests cover project boundaries, CSRF, excluded source types, minimal provider payload, output validation and repeated requests. Live acceptance requires a dedicated API project and an approved model.
 - The previous release passed an authenticated browser smoke check for project and report pages at 390 px and 1280 px.
+
+## 4 December 2026
+
+### Staging readiness increment
+
+- Added separate liveness and database readiness paths, a supported WSGI server, and a dedicated staging procedure.
+- Verified both probes through Waitress against the isolated checkout database. Production settings passed Django deployment checks with the optional HSTS directives explicitly enabled for the check. Hosted staging still requires dedicated infrastructure and domain policy.
